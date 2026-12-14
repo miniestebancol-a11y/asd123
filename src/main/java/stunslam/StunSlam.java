@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.enchantment.Enchantments;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -43,7 +44,8 @@ public class StunSlam implements ClientModInitializer {
             if (!held.isOf(Items.MACE) && !held.isIn(ItemTags.SWORDS)) return ActionResult.PASS;
 
             axeSlot = findSlot(mc, s -> s.isIn(ItemTags.AXES));
-            maceSlot = findSlot(mc, s -> s.isOf(Items.MACE));
+                        maceSlot = findSlot(mc, s -> s.isOf(Items.MACE) && s.getEnchantments()
+                    .getEnchantments().stream().anyMatch(e -> e.matchesKey(Enchantments.WIND_BURST)));
             if (axeSlot < 0 || maceSlot < 0) return ActionResult.PASS;
 
             originalSlot = player.getInventory().getSelectedSlot();
